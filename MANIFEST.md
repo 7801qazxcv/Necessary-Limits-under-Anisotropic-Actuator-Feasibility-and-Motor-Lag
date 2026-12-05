@@ -10,11 +10,13 @@ SHA-256 of every file follows. Generated mechanically; no values transcribed by 
 | `asym_diagnostic.py` | 7114 | `b23e97be4e128ee413ad1c97591b9b76c7788818e97cbe4d2d205dbb66285c44` |
 | `author_initials.json` | 5677 | `7a4c5e9fc7b44b081e59fc173c5a5244a34b08f006035ff6244efd5c2454fab7` |
 | `build_figures.py` | 6566 | `904c67493121163216b45bbdb40fb3e52ef91ad6b2ee392443f9d0a6096559da` |
-| `build_manuscript.py` | 44558 | `a875afdbc5524fe5769cebc000bf6b8d7cf106df043e9ba5b14f9f143cf2daf4` |
+| `build_manuscript.py` | 42614 | `b73b768c85a11340fc8a78bb557d407834c9b6892c017a33e243e0f5bd9eca83` |
 | `build_manuscript_numbers.py` | 13261 | `e8688c5818b4a5542cc9ea99d11c165a04dc8afc7e4be35b0757e6cc3d94fdd2` |
 | `build_refs_bib.py` | 4360 | `3e6ea717bd8b6f308c0916c37f914af88f46579fbc5009301211d6b981a2a132` |
 | `build_submission.py` | 3365 | `f83ce76db3d576634e380b9e1c22608d7c51a71415d6499d2bf44ea31691b061` |
 | `citation_layer2.json` | 41161 | `cc3375ecb9eb2a2161ebf0ca4430da4839391b6438bfca1e001585f43037710e` |
+| `defensive_wording_gate-state.json` | 87 | `c6497272534a69b007d56616828c80bd3a09ea7fb570372c2be3a988e992b8cc` |
+| `defensive_wording_gate.json` | 1291 | `8e26a11ab0aeb340a1d458291d6a57ed6b80d6a15d174c1a03db20484bc735c5` |
 | `defensive_wording_gate.py` | 15741 | `d3afa2e9946da93b7fb17fd303e4cdf90103b10e922e151bb484582ac0955f13` |
 | `experiments/run_all_experiments.py` | 5677 | `e3694fd86313c4b4d0b36019ed9838c36e51691ad57a82d92900a0720e8eafcf` |
 | `genre_spec.md` | 18201 | `862243aca253bc44b6497abf0494b9d42285914f0ca481ebaa973f2702696760` |
@@ -34,8 +36,9 @@ SHA-256 of every file follows. Generated mechanically; no values transcribed by 
 | `paper/figures/fig3.pdf` | 16043 | `61c8832019ac49b94e70f1d6eff733e0fe10e0a54be7c8a68d2ac0a91655989d` |
 | `paper/figures/fig4.pdf` | 22732 | `0bb605b6a427a9ee16793d49cdad7bcc6a89ad54366ac1fd1bd8fd0fb58afc53` |
 | `paper/highlights.txt` | 389 | `d1e4892d4a719f1a5d8e1e81c2ba8856f05317c1a1839ac14c7111dec4f98916` |
-| `paper/main.pdf` | 459600 | `7326a10a265b922146a620f9ba125ebfc5d8557e30ec7a47f3160876a2f9f588` |
-| `paper/main.tex` | 42450 | `ecf4f961379680b54f3ece7bdd69ddc2347185a67d7a288f36705ecc7cb2f4f9` |
+| `paper/main.pdf` | 459469 | `ab625fc0a8ddf35ab1a67cc1f8e39e7906425661d3081ea44e6dd5861c4f7c1e` |
+| `paper/main.spl` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `paper/main.tex` | 42369 | `5b05cc95a796e1f278cb135b06ec0c251f2ff31cb145540c34d0b96cddc91e95` |
 | `paper/provenance.md` | 3897 | `919c9f46af18188fc5c198d80fe6c564e31740910e545027d1770fd6ca42bdbf` |
 | `paper/refs.bib` | 8970 | `d7a5e456b27bf6946d17dade55c8b17790b4e1332e03f65f4d5a3b2fd97e3dcb` |
 | `param_sensitivity.json` | 23347 | `dad5806cd863334144f5848e20c7ea221ff987d944837dcbd8236c835a2063c5` |

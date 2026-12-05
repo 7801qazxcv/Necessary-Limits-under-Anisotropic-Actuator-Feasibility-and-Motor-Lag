@@ -1,0 +1,35 @@
+{
+  "source": "../../../../../../../../papers/impulse-recovery-idea/_repo_push/paper/main.pdf",
+  "extractor": "pdf-fitz",
+  "baseline": {
+    "broad_negative_sentences": 90,
+    "broad_share": 0.45,
+    "disclaimer_sentences": 26,
+    "disclaimer_share": 0.123
+  },
+  "thresholds": {
+    "max_disclaimer_sentences": 8,
+    "max_disclaimer_word_share": 0.08,
+    "lexicon": "narrow (broad negation is diagnostic only)",
+    "ratchet_vs_last_pass": true
+  },
+  "metrics": {
+    "units": 5532.0,
+    "sentences": 166,
+    "negative_sentences": 3,
+    "broad_negative_sentences": 66,
+    "broad_negative_share": 0.3547,
+    "negative_zh_sentences": 0,
+    "negative_units": 73.0,
+    "negative_word_share": 0.0132,
+    "max_negative_sentence_units": 42.0,
+    "long_examples": [
+      "Point estimates are conditional on the fixed scenario grid: we did not run three or more independent replicates per condition, so the paired ranking is more reliable than the absolute magnitudes, and multi-seed replicati",
+      "On the identified platform the anisotropy and baseline advantages do not replicate, and we state that plainly.",
+      "The converse is not claimed: L ≤L∗is not sufficient for recoverability (Remark 2)."
+    ]
+  },
+  "failures": [],
+  "verdict": "PASS",
+  "mode": "strict"
+}

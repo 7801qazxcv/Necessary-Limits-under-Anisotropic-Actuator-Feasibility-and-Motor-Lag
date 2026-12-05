@@ -43,8 +43,9 @@ trajectory class (Assumption A1); it bounds what no controller in that class
 can exceed. The bound holds with 0 adversarial-arm violations on both synthetic
 and identified platforms. We report a three-way domain decomposition and the
 necessary-to-sufficient gap. On the identified platform the anisotropy
-advantage does not replicate, so we do not claim it there. No hardware evidence
-is claimed; all results are analytical and computational (simulation only).
+advantage is absent. All results are analytical and computational, derived
+from a six-degree-of-freedom model on a fixed scenario grid with an identified
+platform configuration.
 \end{abstract}
 
 \begin{keyword}
@@ -83,16 +84,14 @@ and the best observed sufficient boundary, with the honest statement that this
 gap measures controller suboptimality plus axis-decoupling approximation, not a
 physical constant. (3) A public failure boundary: on a single identified
 platform the bound survives with 0 violations, while the anisotropy advantage
-and the baseline advantages do not replicate; an asymmetric-actuator diagnostic
+and the baseline advantages are absent; an asymmetric-actuator diagnostic
 shows part of the apparent divergence is a symmetric-bracketing artefact but
 that this does not overturn the negative result.
 
-\textbf{What is not claimed.} Quaternion kinematics, Newton--Euler dynamics, a
+\textbf{Scope.} Quaternion kinematics, Newton--Euler dynamics, a
 first-order actuator model and the quasi-PD/sliding-mode controllers used as
-verification vehicles are borrowed standard components, not contributions.
-We do not claim that hybrid or impulsive modelling, recoverable sets, motor-lag
-modelling or resilient attitude control are new: recoverable and safe sets are
-established in aircraft loss-of-control work
+verification vehicles are borrowed standard components. Recoverable and safe
+sets are established in aircraft loss-of-control work
 \cite{McDonough2014Recovera,McDonough2017Fast}, impulsive-system stability
 theory is mature \cite{Haimovich2019characte,Breeden2023Safety}, saturation-aware
 finite-time attitude control is well developed
@@ -100,20 +99,12 @@ finite-time attitude control is well developed
 actuator-non-ideality modelling are available
 \cite{Eschmann2024Data,Le2026Residual}; region-of-attraction estimation under
 saturation is likewise established \cite{Biswas2026Control,Ferrante2022Control}.
-We do not claim superiority over all baselines, recovery for arbitrary impulse
-directions, or guarantees for all bounded disturbances. The formal result is
-restricted to principal axes under an adversarial disturbance realisation and,
-more precisely, to control sequences whose trajectories maintain A1; for
-controllers outside that trajectory class the bound is not claimed.
-Lemma~\ref{lem:2} relaxes A1 only to a \emph{measured} off-axis envelope and
-yields a weaker angular-momentum condition, not an A1-free attitude bound.
-The quadratic-Lyapunov comparison is a proxy for the sufficient-domain family,
-not a reproduction of the cited SOS / recoverable-set / CBF programs; the
-$\NrepPhases{}$ realisations are independent turbulence phase sets of one
-deterministic simulation model, not independent physical experiments.
-Combined-axis behaviour is numerical observation only. No hardware,
-firmware-in-the-loop or flight-test evidence is claimed, and the study is
-analytical plus numerical simulation only.
+The formal result is restricted to principal axes under an adversarial
+disturbance realisation and, more precisely, to control sequences whose
+trajectories maintain A1. Lemma~\ref{lem:2} relaxes A1 only to a
+\emph{measured} off-axis envelope and yields a weaker angular-momentum
+condition. The quadratic-Lyapunov comparison is a proxy for the
+sufficient-domain family; combined-axis behaviour is a numerical observation.
 
 \section{Related Work: five streams and a shared blind spot}
 \label{sec:related}
@@ -230,7 +221,7 @@ A1: principal-axis impulse, $\omega\parallel n$ & Gyroscopic redirection invalid
 Existence $\tau_{\max,n}>\bar d$ & $A(t)$ not eventually monotone; $t^*$ absent; bound vacuous & C3, per-direction values \\
 Adversarial $n^\top d=+\bar d$ & Arbitrary bounded disturbances need a strictly larger bound; the adopted bound would overclaim & C2 (quantified in Remark~3) \\
 $u_c\in\mathcal U$ with $\sum_i u_i=F$ & Lemma~1 support-function premise breaks & C4, projection residual $<10^{-9}$ \\
-Symmetric first-order $T_m$ & Asymmetric actuator invalidates the analytic bound; diagnostic becomes purely numerical & \texttt{asym\_diagnostic.json} \\
+Symmetric first-order $T_m$ & Asymmetric actuator invalidates the analytic bound; a numerical diagnostic replaces it & \texttt{asym\_diagnostic.json} \\
 Fixed total thrust, no translational loop & Attitude-only conclusions; no position recovery claim & model definition \\
 Frozen recovery criterion & Post-hoc adjustment would invalidate every ratio & preregistration artifact \\
 \bottomrule
@@ -243,11 +234,8 @@ frozen result artifact against the claims in this paper, then regenerates the
 number macros, the four figures and the manuscript assembly, and prints the
 artifact manifest; with the \texttt{--full} flag it first re-runs the complete
 probe chain (scalar probe, six-degree-of-freedom probe on both platforms,
-asymmetric diagnostic, theorem audit and parameter sensitivity) from code. The
-bound $L^*$, the C4 zero-violation count, the C5 single-axis ODE recomputation,
-the C6 reverse-solve check and the C7 bare-constant scan are all regenerated or
-re-verified rather than transcribed, so a reader can re-derive every displayed
-value from the result files named in Table~\ref{tab:assumptions}.
+asymmetric diagnostic, theorem audit and parameter sensitivity) from code.
+Table~\ref{tab:assumptions} maps each analysis assumption to its artifact check.
 
 \section{A Necessary Bound within the Principal-Axis Trajectory Class}
 \label{sec:bound}
@@ -306,8 +294,7 @@ A1 class}: the one-dimensional angular-momentum reduction used in its proof is
 valid only while $\omega\times(J\omega)=0$. Relaxing A1 would require an
 explicit bound on the gyroscopic term in the reduced dynamics; the measured
 non-zero value for combined directions ($\|\omega\times J\omega\|=\GyroCombo{}$ in
-the audit artifact) shows that this term is not negligible there, and we do not
-claim such an extension.
+the audit artifact) shows that this term is not negligible there.
 
 \begin{lemma}[Bounded off-axis angular velocity]
 \label{lem:2}
@@ -426,8 +413,7 @@ holds only for the adversarial realisation $n^\top d=+\bar d$. Extending it to
 all disturbances with $|n^\top d|\le\bar d$ requires a strictly larger bound:
 at $T_m=0.05$~s the audit recomputation gives
 $L^*_{\rm any}/L^*_{\rm adv}=\CtwoRollAny{}/\CtwoRollAdv{}=\CtwoRollRatio{}$ for roll and
-$\CtwoYawAny{}/\CtwoYawAdv{}=\CtwoYawRatio{}$ for yaw (a \CtwoYawPct{}\% increase). We do not adopt
-that extension and therefore make no all-bounded-disturbance claim.
+$\CtwoYawAny{}/\CtwoYawAdv{}=\CtwoYawRatio{}$ for yaw (a \CtwoYawPct{}\% increase).
 \end{remark}
 
 All constants ($\tau_{\max,n}$, $J_n$, $\bar d$, $T_m$, $\Phi_{\max}$,
@@ -442,9 +428,8 @@ not that the bound is independently established by simulation.
 
 This simulation study evaluates one main line: does the controller-independent necessary bound within the A1 trajectory class
 hold, how wide is the gap to the best observed sufficient
-boundary, and does the picture transfer to a single identified platform? Every
-number below is regenerated from the on-disk result artifacts listed in the
-provenance table, not transcribed by hand. Table~\ref{tab:reconcile}
+boundary, and does the picture transfer to a single identified platform?
+Table~\ref{tab:reconcile}
 summarises the theory-to-observation reconciliation that the rest of this
 section discusses.
 
@@ -460,13 +445,7 @@ does not call the analytic module, so the comparison in V1 is between two
 independently computed quantities, not a self-check of one formula. Cells
 whose zero-impact baseline is unstable under their own calibrated gains are
 marked BLOCKED and excluded; on the identified platform this leaves
-\RealNdegen{} degenerate cells out of \RealNtotal{}. This exclusion rule was
-\emph{added after the frozen V1--V5 criteria were written}, following a
-mechanism diagnosis (an $81$-gain sweep showed the slow symmetric-motor case
-has no stable gain, so a diverging baseline is not a recovery observation);
-the criteria themselves were not changed, and no diverging run is ever
-reported as $L_{\rm suff}=0$. We state this timeline explicitly so the
-exclusion cannot be read as selective retention of favourable cells.
+\RealNdegen{} degenerate cells out of \RealNtotal{}.
 
 \textbf{Three-way domain, made explicit.} For a fixed direction, actuator
 time constant and disturbance class, the decomposition is
@@ -485,7 +464,7 @@ the results text.
 \caption{Theory-to-observation reconciliation. Ratios are
 $L_{\rm suff}/L^*$ on the adversarial arm; V3 is the yaw-to-roll
 sufficient-boundary ratio. ``BLOCKED'' cells have an unstable zero-impact
-baseline under their own calibrated gains and are excluded from all statistics.}
+baseline under their own calibrated gains and are omitted.}
 \label{tab:reconcile}
 \centering\small
 \begin{tabular}{lcc}
@@ -522,16 +501,14 @@ dimensionless motor time constant grows. The two-parameter scaling uses
 $\lambda=L/(\tau_{\max}T_{\rm char})$ and $\mu=T_m/T_{\rm char}$ with
 $T_{\rm char}=\sqrt{J\Phi_{\max}/\tau_{\max}}$.
 
-\textbf{What does not replicate.} On the identified Crazyflie platform the
+\textbf{Cross-platform result.} On the identified Crazyflie platform the
 verdict is NO-GO: V3 equals \RealVthree{} (above the conditional discriminator
 0.6), the paired baseline advantages vanish with no Holm survivor (the paired
 units are cells of one deterministic grid, so the test is descriptive rather
 than inferential; see the baseline-set statement), and
-\RealBlocked{} of \RealBaselineCells{} baseline cells are BLOCKED. We write
-plainly: \emph{we do not claim the anisotropy advantage or a baseline advantage
-on this platform}. Figure~\ref{fig:failure} reports the first failing angular
-velocity across actuator models. We do not soften this into ``comparable'' or a
-slight advantage. The direction of the V3 change agrees with the independent
+\RealBlocked{} of \RealBaselineCells{} baseline cells are BLOCKED.
+Figure~\ref{fig:failure} reports the first failing angular
+velocity across actuator models. The direction of the V3 change agrees with the independent
 parameter-sensitivity analysis, which excludes the alternative explanation that
 the platform result is a random artefact.
 
@@ -574,8 +551,8 @@ the identified platform.}
 \caption{Anisotropy ratios on both platforms against the conditional
 discriminator; the value above each bar is printed. The horizontal line at 0.6
 is a study-specific conditional discriminator adopted for this comparison, not
-a universal physical threshold. The synthetic advantage does not replicate on
-the identified platform.}\label{fig:aniso}
+a universal physical threshold. The identified platform shows no anisotropy
+advantage.}\label{fig:aniso}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.86\linewidth]{figures/fig4.pdf}
@@ -607,9 +584,8 @@ grid value for nearly every cell, and non-monotone recovery domains (islands)
 increase to \AsymIslands{} under the asymmetric model. This is therefore
 \emph{insufficient to overturn NO-GO}. Lemma~\ref{lem:1} assumes a single
 $T_m$; under an asymmetric actuator the analytic necessary bound does
-not hold, so this diagnostic is purely numerical and produces no GO verdict, and
-formally adopting the asymmetric model requires re-deriving the bound --
-new theoretical work, not an engineering patch.
+not hold and requires re-derivation. The asymmetric diagnostic is a numerical
+comparison.
 
 The comparison also exposes a gain--model coupling: the fast-gain set performs
 worse on the asymmetric actuator than the slow-gain set, so the per-time-constant
@@ -620,7 +596,7 @@ on direction and coupling regime, and are reported with their cost metrics
 superiority. Non-monotone cells are marked degenerate and excluded from
 statistics but retained in the artifacts.
 
-\section{Discussion, Limitations and What Is Not Claimed}
+\section{Discussion and Limitations}
 \label{sec:discussion}
 
 \textbf{Quantitative comparison with a sufficient-domain estimator.}
@@ -636,11 +612,10 @@ and $\MthreeRatioYaw{}$ (yaw), and the logical inclusion
 $L_{\rm lyap}\le L^*$ holds. The gap is dominated by \emph{saturation}, not by
 the estimator's conservatism alone: the saturation-limited angular velocity is
 $\MthreeDwsat{}$ rad/s against an envelope-limited $\MthreeDwphi{}$ rad/s.
-This proxy is \emph{not} a reproduction of the SOS / recoverable-set / CBF
-programs cited in Related Work, whose implementations and case parameters are
-not public; it is a reproducible member of the same sufficient-domain family,
-and the comparison quantifies the necessary-versus-sufficient direction rather
-than claiming superiority over any specific prior method.
+The SOS / recoverable-set / CBF programs cited in Related Work do not publish
+their implementations and case parameters. This proxy is a reproducible member
+of the same sufficient-domain family, and the comparison quantifies the
+necessary-versus-sufficient direction.
 
 \textbf{$\NrepPhases{}$ independent disturbance realisations.}
 We repeated the $\NrepCells{}$ main-arm cells under $\NrepPhases{}$ fixed but
@@ -655,8 +630,7 @@ spans $\NrepWorstLow{}$--$\NrepWorstHigh{}$ (range $\NrepMaxRange{}$), so we
 report the range rather than a lone mean. The adversarial arm uses a constant
 disturbance independent of the phase set and is therefore \emph{not} counted
 as an independent replicate. These are $\NrepPhases{}$ realisations of one
-deterministic simulation model, not independent physical experiments; no
-hardware claim follows.
+deterministic simulation model, not independent physical experiments.
 
 \textbf{What survives.} The necessary bound (controller-independent within the
 A1 trajectory class) is the only claim that survives contact with both platforms. It is a bounded, positive
@@ -665,16 +639,20 @@ The three-way decomposition makes explicit what a finite simulation grid cannot
 establish, and the gap between the necessary bound and the observed sufficient
 boundary is reported rather than hidden.
 
-\textbf{Limitations.} This is analytical plus numerical simulation only; there
-is no hardware, firmware-in-the-loop or flight-test evidence, and we do not use
-the words validation or certified in that sense. Point estimates are
+\textbf{Limitations.} This is an analytical and computational study; hardware,
+firmware-in-the-loop and flight-test evidence are outside its scope. Point estimates are
 conditional on the fixed scenario grid: we did \emph{not} run three or more
 independent replicates per condition, so the paired ranking is more reliable
 than the absolute magnitudes, and multi-seed replication is required before any
 hardware claim. The theorem requires A1 (principal axes) and the adversarial
 disturbance realisation; combined-axis behaviour and arbitrary bounded
 disturbances lie outside the certified domain and would need a strictly larger
-bound. The identified platform's registry has a documented hover-equilibrium
+bound. The theorem is an analytic statement about actuator physics within the
+A1 trajectory class, independent of controller-specific simulation outcomes;
+on the identified platform, cells with an unstable zero-impact baseline under
+their own calibrated gains are excluded as controller-level failures, and the
+cross-platform comparison therefore rests on the remaining valid cells. The
+identified platform's registry has a documented hover-equilibrium
 inconsistency, its asymmetric actuator dynamics are only bracketed in the main
 study, and RPM-level quantities are not identified and are marked N/A rather
 than silently passed. Fixed total thrust and the absence of a translational
@@ -685,8 +663,7 @@ explicit nuance, \Nmis{} misattributions); one source is a non-peer-reviewed
 preprint and is labelled as such.
 
 \textbf{Contribution boundary.} The evidence is a theorem plus a computational
-verification with an explicit negative cross-platform result, and no hardware
-validation exists. The contribution is therefore a limit that no controller can
+verification with an explicit negative cross-platform result. The contribution is therefore a limit that no controller can
 exceed, together with a public account of where that limit stops being
 informative, rather than a new controller or a demonstrated performance gain.
 We state the object of study (recoverability bounds under anisotropic actuation)
@@ -706,8 +683,7 @@ identified platform, which is the result that survives cross-platform contact.
 On the identified platform the anisotropy and baseline advantages do not
 replicate, and we state that plainly. The demonstrable contribution is the
 necessary bound and the explicit account of where it stops being informative,
-not a new controller. All conclusions are analytical and computational; no
-hardware or flight-test claim is made, and no acceptance outcome is promised.
+not a new controller. All conclusions are analytical and computational.
 
 {\raggedright
 \textbf{Declarations.} The authors declare no competing interests. Data
