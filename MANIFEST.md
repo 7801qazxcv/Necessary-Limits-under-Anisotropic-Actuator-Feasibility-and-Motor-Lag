@@ -15,8 +15,6 @@ SHA-256 of every file follows. Generated mechanically; no values transcribed by 
 | `build_refs_bib.py` | 4360 | `3e6ea717bd8b6f308c0916c37f914af88f46579fbc5009301211d6b981a2a132` |
 | `build_submission.py` | 3365 | `f83ce76db3d576634e380b9e1c22608d7c51a71415d6499d2bf44ea31691b061` |
 | `citation_layer2.json` | 41161 | `cc3375ecb9eb2a2161ebf0ca4430da4839391b6438bfca1e001585f43037710e` |
-| `defensive_wording_gate-state.json` | 87 | `c6497272534a69b007d56616828c80bd3a09ea7fb570372c2be3a988e992b8cc` |
-| `defensive_wording_gate.json` | 1291 | `8e26a11ab0aeb340a1d458291d6a57ed6b80d6a15d174c1a03db20484bc735c5` |
 | `defensive_wording_gate.py` | 15741 | `d3afa2e9946da93b7fb17fd303e4cdf90103b10e922e151bb484582ac0955f13` |
 | `experiments/run_all_experiments.py` | 5677 | `e3694fd86313c4b4d0b36019ed9838c36e51691ad57a82d92900a0720e8eafcf` |
 | `genre_spec.md` | 18201 | `862243aca253bc44b6497abf0494b9d42285914f0ca481ebaa973f2702696760` |
@@ -37,7 +35,6 @@ SHA-256 of every file follows. Generated mechanically; no values transcribed by 
 | `paper/figures/fig4.pdf` | 22732 | `0bb605b6a427a9ee16793d49cdad7bcc6a89ad54366ac1fd1bd8fd0fb58afc53` |
 | `paper/highlights.txt` | 389 | `d1e4892d4a719f1a5d8e1e81c2ba8856f05317c1a1839ac14c7111dec4f98916` |
 | `paper/main.pdf` | 459469 | `ab625fc0a8ddf35ab1a67cc1f8e39e7906425661d3081ea44e6dd5861c4f7c1e` |
-| `paper/main.spl` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `paper/main.tex` | 42369 | `5b05cc95a796e1f278cb135b06ec0c251f2ff31cb145540c34d0b96cddc91e95` |
 | `paper/provenance.md` | 3897 | `919c9f46af18188fc5c198d80fe6c564e31740910e545027d1770fd6ca42bdbf` |
 | `paper/refs.bib` | 8970 | `d7a5e456b27bf6946d17dade55c8b17790b4e1332e03f65f4d5a3b2fd97e3dcb` |
